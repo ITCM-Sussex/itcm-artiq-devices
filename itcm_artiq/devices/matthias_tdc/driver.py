@@ -28,7 +28,7 @@ class MatthiasTDC:
         logger.info("Checking status")
         response = self._pic.send_command('a', recv_bytes =6)
 
-        if response[0] != 97:
+        if chr(response[0]).upper() != 97:
             logger.warning("Response command mismatch")
 
         # Extract status from response
