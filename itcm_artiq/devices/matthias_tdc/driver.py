@@ -29,7 +29,7 @@ class MatthiasTDC:
         response = self._pic.send_command('a', recv_bytes =6)
 
         # Extract status from response
-        status = response[0]
+        status = chr(response[0]).upper()
         stop_number = (response[1] << 8) | response[2]
         start_number = (response[3] << 8) | response[4]
 
