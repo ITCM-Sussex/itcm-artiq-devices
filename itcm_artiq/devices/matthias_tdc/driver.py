@@ -28,11 +28,11 @@ class MatthiasTDC:
         logger.info("Checking status")
         response = self._pic.send_command('a', recv_bytes =6)
 
-        if chr(response[0]).upper() != 97:
+        if ord(response[0]) != 97:
             logger.warning("Response command mismatch")
 
         # Extract status from response
-        status = chr(response[0]).upper()
+        status = ord(response[0])
         stop_number = (response[1] << 8) | response[2]
         start_number = (response[3] << 8) | response[4]
 
