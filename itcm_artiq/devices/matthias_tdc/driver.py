@@ -28,6 +28,9 @@ class MatthiasTDC:
         logger.info("Checking status")
         response = self._pic.send_command('a', recv_bytes =6)
 
+        if response[0] != 97:
+            logger.warning("Response command mismatch")
+
         # Extract status from response
         status = chr(response[0]).upper()
         stop_number = (response[1] << 8) | response[2]
@@ -43,9 +46,12 @@ class MatthiasTDC:
 
         self.finished = False
 
-        logger.debug("Starting ")
+        logger.debug("Starting measurement")
 
         response = self._pic.send_command('g')
+
+        if response[0] != 103:
+            logger.warning("Response command mismatch")
 
         return response
     
@@ -83,8 +89,6 @@ class MatthiasTDC:
 
             high_word_low_byte = high_word & 0xFF
             high_word_high_byte = (high_word >> 8) & 0xFF
-
-
 
             #Rearrange 
             measurement_time_bytes = [
@@ -125,7 +129,7 @@ class MatthiasTDC:
             
             # Send to PIC
             logger.debug(f"sent cmd h + {data_array}")
-            response = self._pic.send_command('h', data_array, 13)
+            response = self._pic.send_command('h', data_array)
 
             logger.debug(f'set up response: {response}')
 
